@@ -21,4 +21,5 @@ class ComplaintAdmin(admin.ModelAdmin):
 
 @admin.register(Owner)
 class OwnerAdmin(admin.ModelAdmin):
+    list_display = ['name', 'phonenumber']
     raw_id_fields = ['flats']
