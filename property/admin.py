@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Flat
+from .models import Flat, Complaint
 
 
 @admin.register(Flat)
@@ -10,3 +10,8 @@ class FlatAdmin(admin.ModelAdmin):
     search_fields = ['town']
     readonly_fields = ['created_at']
     list_filter = ['new_building', 'rooms_number', 'has_balcony']
+
+@admin.register(Complaint)
+class ComplaintAdmin(admin.ModelAdmin):
+    list_display = ['complainter', 'complaint_to']
+    raw_id_fields = ['complainter', 'complaint_to']
