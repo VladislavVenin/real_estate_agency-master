@@ -3,6 +3,12 @@ from django.contrib import admin
 from .models import Flat, Complaint, Owner
 
 
+class OwnerInline(admin.TabularInline):
+    model = Owner.flats.through
+    raw_id_fields = ['owner']
+    extra = 1
+
+
 @admin.register(Flat)
 class FlatAdmin(admin.ModelAdmin):
     list_display = ['address', 'price', 'new_building', 'construction_year', 'town', 'owners_phonenumber', 'owners_pure_phonenumber']
@@ -11,6 +17,8 @@ class FlatAdmin(admin.ModelAdmin):
     readonly_fields = ['created_at']
     list_filter = ['new_building', 'rooms_number', 'has_balcony']
     raw_id_fields = ['liked_by']
+    inlines = [OwnerInline]
+    exclude = ['flats']
 
 
 @admin.register(Complaint)
