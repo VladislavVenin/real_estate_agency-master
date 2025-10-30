@@ -51,6 +51,7 @@ class Flat(models.Model):
                                        default=None,
                                        blank=True,
                                        null=True)
+    liked_by = models.ManyToManyField(User, verbose_name="Кто лайкнул", related_name='liked_posts')
 
     def __str__(self):
         return f'{self.town}, {self.address} ({self.price}р.)'
