@@ -74,4 +74,4 @@ class Owner(models.Model):
     name = models.CharField("ФИО владельца", max_length=100)
     phonenumber = models.CharField('Номер владельца', max_length=20)
     pure_phonenumber = PhoneNumberField('Нормализованный номер владельца', max_length=20, blank=True)
-    flats = models.ManyToManyField(Flat, verbose_name="Квартиры в собственности", related_name="owners")
+    flats = models.ManyToManyField(Flat, verbose_name="Квартиры в собственности", related_name="owners", blank=True)
