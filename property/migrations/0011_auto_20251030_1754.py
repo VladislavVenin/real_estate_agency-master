@@ -16,6 +16,11 @@ def add_owners(apps, schema_editor):
         owner.flats.add(flat)
 
 
+def move_backwards(apps, schema_editor):
+    Owner = apps.get_model('property', 'Owner')
+    Owner.objects.all().delete()
+
+
 class Migration(migrations.Migration):
 
     dependencies = [
@@ -23,5 +28,5 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.RunPython(add_owners)
+        migrations.RunPython(add_owners, move_backwards)
     ]
