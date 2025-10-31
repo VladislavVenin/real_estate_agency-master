@@ -63,10 +63,10 @@ class Flat(models.Model):
 class Complaint(models.Model):
     complainter = models.ForeignKey(User, on_delete=models.CASCADE,
                                     verbose_name="Кто жаловался",
-                                    related_name="user_set")
+                                    related_name="complaints")
     complaint_to = models.ForeignKey(Flat, on_delete=models.CASCADE,
                                      verbose_name="Квартира, на которую пожаловались",
-                                     related_name="flat_set")
+                                     related_name="complaints")
     complaint = models.TextField("Текст Жалобы")
 
 
