@@ -6,7 +6,7 @@ from django.db import migrations
 def add_owners(apps, schema_editor):
     Flat = apps.get_model('property', 'Flat')
     Owner = apps.get_model('property', 'Owner')
-    for flat in Flat.objects.all():
+    for flat in Flat.objects.all().iterator(chunk_size=500):
         name = flat.owner
         phonenumber = flat.owners_phonenumber
         pure_phonenumber = flat.owners_pure_phonenumber

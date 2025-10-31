@@ -6,7 +6,7 @@ from django.db import migrations
 
 def move_number_to_pure(apps, schema_editor):
     Flat = apps.get_model('property', 'Flat')
-    for flat in Flat.objects.all():
+    for flat in Flat.objects.all().iterator(chunk_size=500):
         number = flat.owners_phonenumber
         try:
             parsed_number = parse(number, 'RU')
