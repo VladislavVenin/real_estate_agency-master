@@ -11,7 +11,7 @@ class OwnerInline(admin.TabularInline):
 
 @admin.register(Flat)
 class FlatAdmin(admin.ModelAdmin):
-    list_display = ['address', 'price', 'new_building', 'construction_year', 'town', 'owners_phonenumber', 'owners_pure_phonenumber']
+    list_display = ['address', 'price', 'new_building', 'construction_year', 'town', 'owners_phonenumber', 'pure_owners_phonenumber']
     list_editable = ['new_building']
     search_fields = ['town']
     readonly_fields = ['created_at']
@@ -19,6 +19,16 @@ class FlatAdmin(admin.ModelAdmin):
     raw_id_fields = ['liked_by']
     inlines = [OwnerInline]
     exclude = ['flats']
+
+    def owners_phonenumber(self, obj):
+        owner = obj.owners.all()[0]
+        return owner.phonenumber
+    owners_phonenumber.short_description = 'Номер владельца'
+
+    def pure_owners_phonenumber(self, obj):
+        owner = obj.owners.all()[0]
+        return owner.pure_phonenumber
+    pure_owners_phonenumber.short_description = 'Нормализованный номер владельца'
 
 
 @admin.register(Complaint)
